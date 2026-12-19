@@ -1,0 +1,111 @@
+{
+  "name": "@webship.co/workspace-ojs",
+  "version": "1.0.0",
+  "description": "Open Journal Systems for Webship Workspace: the builder (`cmd-ojs-project.sh`, a journal site from the official release archive installed with its own command-line installer, and with --install the test data of the step pack: a made-up journal, its sections, two published issues with their articles) and the CLI tool that runs the system's own tools and job queue in its container in every sites folder, the default accounts in their roles, the journal step pack wired into the testing setup, and its AI items in their folders: two agents, a skill, a command and two prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-ojs.git"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "features",
+    "scripts",
+    "testing",
+    "README.md",
+    "i18n",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "i18n": "node ${WORKSPACE_APP:-node_modules/@webship.co/workspace/core/workspace-app}/i18n-extract.mts --dir ."
+  },
+  "workspacePlugin": {
+    "name": "ojs",
+    "label": "Open Journal Systems",
+    "summary": "A builder for journal sites of Open Journal Systems (the official release, with the test journal and the default accounts), and its own tools",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-ojs-project.sh",
+        "commands/cmd-tools-ojs-cli.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-ojs.sh"
+      ],
+      "args": [
+        "scripts/args/arg-ojs.sh",
+        "scripts/args/arg-ojs-cli.sh"
+      ],
+      "machine": [
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/ojs-site-builder.md",
+        "ai/agents/ojs-tester.md"
+      ],
+      "skills": [
+        "ai/skills/ojs-scenarios"
+      ],
+      "commands": [
+        "ai/commands/ojs-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/ojs-build-and-test.md",
+        "ai/prompts/ojs-scenarios-for-an-area.md"
+      ]
+    },
+    "features": [
+      "features/ojs.feature"
+    ],
+    "translations": {
+      "ar": "i18n/ar.json"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.16",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

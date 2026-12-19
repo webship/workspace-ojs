@@ -1,0 +1,12 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos):": "--install --add-users` من مجلد مواقع (dev وtest وsandboxes وdemos):",
+  "` runs a tool of its tools/ folder in the web container,": "` يشغّل أداة من مجلد tools/ الخاص به في حاوية الويب،",
+  "` says what the site is; `--ojs-tool": "` يعرض ما هو الموقع؛ `--ojs-tool",
+  "` sets up webship-js with the journal step pack; `--run` runs the suite.": "` يُعدّ webship-js مع حزمة خطوات المجلة؛ و`--run` يشغّل مجموعة الاختبارات.",
+  "`bash cmd-ojs-project.sh": "`bash cmd-ojs-project.sh",
+  "`bash cmd-tools-ojs-cli.sh": "`bash cmd-tools-ojs-cli.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "in a DDEV project of type php served by Apache with the ojs docroot (PHP 8.3, MariaDB, each container capped at 1 GB) at https://": "في مشروع DDEV من النوع php يخدمه Apache بجذر الويب ojs (PHP 8.3 وMariaDB، وكل حاوية محدودة بـ 1 GB) على https://",
+  "Open Journal Systems": "Open Journal Systems",
+  "A builder for journal sites of Open Journal Systems (the official release, with the test journal and the default accounts), and its own tools": "منشئ لمواقع المجلات على Open Journal Systems (الإصدار الرسمي، مع مجلة الاختبار والحسابات الافتراضية)، وأدواته الخاصة"
+}
