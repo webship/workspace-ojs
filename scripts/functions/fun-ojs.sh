@@ -113,11 +113,12 @@ function ojs_fetch_test_tool() {
 function ojs_test_tool() {
   local action="$1" password="${2:-}" ;
   if [ -z "${password}" ] ; then
-    ddev exec "cd ojs && php tools/webshipTestSetup.php ${action} 2>&1 | grep -v -e '^PHP Deprecated' -e '^Deprecated'" < /dev/null ;
-    return ${PIPESTATUS[0]} ;
+    # The tool's own status, not that of the filter (the container shell stops at a failing command: grep finding nothing).
+    ddev exec "cd ojs && php tools/webshipTestSetup.php ${action} > /tmp/webship-test-tool.log 2>&1; s=\$?; grep -v -e '^PHP Deprecated' -e '^Deprecated' /tmp/webship-test-tool.log || true; exit \$s" < /dev/null ;
+    return $? ;
   fi
   ( umask 077 ; printf '%s\n' "${password}" > .webship-test-password ) || return 1 ;
-  ddev exec "cd ojs && WEBSHIP_TEST_PASSWORD_FILE=../.webship-test-password php tools/webshipTestSetup.php ${action} 2>&1 | grep -v -e '^PHP Deprecated' -e '^Deprecated'; exit \${PIPESTATUS[0]}" < /dev/null ;
+  ddev exec "cd ojs && WEBSHIP_TEST_PASSWORD_FILE=../.webship-test-password php tools/webshipTestSetup.php ${action} > /tmp/webship-test-tool.log 2>&1; s=\$?; grep -v -e '^PHP Deprecated' -e '^Deprecated' /tmp/webship-test-tool.log || true; exit \$s" < /dev/null ;
   local status=$? ;
   rm -f .webship-test-password ;
   return ${status} ;

@@ -23,7 +23,7 @@ distribution_name="ojs";
 distribution_title="Open Journal Systems";
 distribution_webroot="ojs";
 
-ARGPARSE_DESCRIPTION="Build a ${distribution_title} project in __WORKSPACE__"
+ARGPARSE_DESCRIPTION="Build an Open Journal Systems site in __WORKSPACE__"
 # The args file comes with the plugin: core/scripts/plugins/ojs/ is where plugins.sh --install puts it.
 source ${WORKSPACE_SCRIPTS}/plugins/ojs/args/arg-ojs.sh || exit 1 ;
 
