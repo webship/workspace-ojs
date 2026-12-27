@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-27)
+
+- #3 Take the host network lock around `ddev config` and `ddev start`: the builder and its tool hold the lock the
+  dashboard and the core's ddev wrapper hold (`WORKSPACE_DDEV_LOCK` names another file), `lock_wait` in
+  `core/config/plugin.ojs.settings.yml` sets how long it waits for it.
+
 ## 1.0.0 (2026-12-19)
 
 - First release: the Open Journal Systems builder (`cmd-ojs-project.sh`, the official release archive 3.5.0-7 in a DDEV
