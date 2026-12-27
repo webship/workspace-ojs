@@ -1,6 +1,6 @@
 {
   "name": "@webship.co/workspace-ojs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Open Journal Systems for Webship Workspace: the builder (`cmd-ojs-project.sh`, a journal site from the official release archive installed with its own command-line installer, and with --install the test data of the step pack: a made-up journal, its sections, two published issues with their articles) and the CLI tool that runs the system's own tools and job queue in its container in every sites folder, the default accounts in their roles, the journal step pack wired into the testing setup, and its AI items in their folders: two agents, a skill, a command and two prompts.",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
